@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Beautiful Website</title>
+
+    <!-- Special Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Video Background */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+        }
+
+        /* Dark Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            opacity: 0.4;
+            z-index: -2;
+        }
+
+        /* Falling Flowers */
+        .flowers {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flower {
+            position: absolute;
+            top: -50px;
+            animation: fall linear infinite;
+        }
+
+        /* Fireworks Canvas */
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Center Content */
+        .content {
+            position: relative;
+            z-index: 1;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Headline */
+        h1 {
+            color: #FFC0CB;
+            font-size: 45px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px #FF69B4;
+        }
+        h2 { 
+            color: #462ac0;
+            font-size: 40px;
+            margin-bottom: 20px;
+            bottom: 20px;
+            right: 20px; 
+            text-align: right;
+            z-index: 3;
+        }
+        /* Paragraph */
+        p {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        /* Button */
+        button {
+            padding: 14px 30px;
+            background: #FFC0CB;
+            color: black;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #FF69B4;
+            transform: scale(1.1);
+        }
+
+        /* Mobile Screen */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="background.mp4" type="video/mp4">
+    </video>
+
+    <!-- Dark Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Falling Flowers -->
+    <div class="flowers"></div>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- Main Content -->
+    <div class="content">
+
+        <h1>HAPPY 3RD ANNIVERSERY MAMMA ❤️‍🩹✨</h1>
+        <H2 class="bottom-right">~Aman</H2>
+        <p>I LOVE YOU IN EVERY UNIVERSE ✨ <BR></BR>
+            I WILL ALWAYS CHOOSE YOU AS MY FIRST OPTION ❤️<BR></BR>
+            THE WORLD IS INCOMPLETE WITHOUT YOU🌸</p>
+
+        <button onclick="alert('Welcome to MADAM')">
+            WANT ANOTHER SURPRISE !
+        </button>
+
+    </div>
+
+    <!-- Flower Animation Script -->
+    <script>
+        const flowerContainer = document.querySelector(".flowers");
+
+        const flowerEmojis = ["🌸", "🌺", "🌷", "🌼", "💮"];
+
+        for (let i = 0; i < 35; i++) {
+            const flower = document.createElement("div");
+
+            flower.className = "flower";
+
+            flower.textContent =
+                flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+
+            flower.style.left = Math.random() * 100 + "vw";
+
+            flower.style.fontSize =
+                (15 + Math.random() * 25) + "px";
+
+            flower.style.animationDuration =
+                (5 + Math.random() * 8) + "s";
+
+            flower.style.animationDelay =
+                Math.random() * 8 + "s";
+
+            flowerContainer.appendChild(flower);
+        }
+    </script>
+
+    <!-- Fireworks Animation Script -->
+    <script>
+        const canvas = document.getElementById("fireworks");
+        const ctx = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+
+        window.addEventListener("resize", resizeCanvas);
+
+        let particles = [];
+
+        function createFirework(x, y) {
+            const colors = [
+                "#FF69B4",
+                "#FFD700",
+                "#00FFFF",
+                "#FF4500",
+                "#FFFFFF",
+                "#A020F0"
+            ];
+
+            const color = colors[
+                Math.floor(Math.random() * colors.length)
+            ];
+
+            for (let i = 0; i < 100; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color: color,
+                    size: Math.random() * 3 + 1
+                });
+            }
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                p.vy += 0.04;
+                p.alpha -= 0.012;
+
+                ctx.globalAlpha = Math.max(p.alpha, 0);
+                ctx.fillStyle = p.color;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (p.alpha <= 0) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            ctx.globalAlpha = 1;
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        animateFireworks();
+
+        // Fireworks start after 4 seconds
+        setTimeout(() => {
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height * 0.6;
+
+                    createFirework(x, y);
+                }, i * 400);
+            }
+        }, 4000);
+    </script>
+
+</body>
+</html>
